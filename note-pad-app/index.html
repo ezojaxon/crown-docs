@@ -247,6 +247,14 @@
                text-align: center;
           }
 
+          .creator-credit {
+               margin-top: 6px;
+               font-size: 10px;
+               color: var(--red);
+               font-weight: 600;
+               letter-spacing: .1px;
+          }
+
           /* MAIN AREA */
 
           .main {
@@ -677,6 +685,7 @@
 
                <div class="sidebar-footer">
                     RedNote · Your thoughts, organized.
+                    <div class="creator-credit">Made with love by Jaxon Obukowho</div>
                </div>
 
           </aside>
@@ -721,7 +730,6 @@
      <input type="file" id="fileInput" accept="image/*,video/*" multiple hidden>
 
      <script>
-
           /* =====================================
              REDNOTE DATABASE
           ===================================== */
@@ -842,9 +850,9 @@
 
                if (!visible.length) {
                     list.innerHTML = `
-            <div style="padding:20px 10px;color:#aaa;font-size:12px;text-align:center">
-                No notes found.
-            </div>`;
+                    <div style="padding:20px 10px;color:#aaa;font-size:12px;text-align:center">
+                        No notes found.
+                    </div>`;
                     return;
                }
 
@@ -911,68 +919,68 @@
 
                document.getElementById("content").innerHTML = `
 
-        <div class="editor-container">
+                <div class="editor-container">
 
-            <div class="editor-meta">
-                <span>CREATED ${formatDate(note.createdAt)}</span>
-                <span class="dot"></span>
-                <span id="updatedLabel">LAST UPDATED ${formatDate(note.updatedAt)}</span>
-            </div>
+                    <div class="editor-meta">
+                        <span>CREATED ${formatDate(note.createdAt)}</span>
+                        <span class="dot"></span>
+                        <span id="updatedLabel">LAST UPDATED ${formatDate(note.updatedAt)}</span>
+                    </div>
 
-            <input
-                class="title-input"
-                id="noteTitle"
-                placeholder="Untitled note"
-                value=""
-                maxlength="150"
-                oninput="scheduleSave()"
-            >
+                    <input
+                        class="title-input"
+                        id="noteTitle"
+                        placeholder="Untitled note"
+                        value=""
+                        maxlength="150"
+                        oninput="scheduleSave()"
+                    >
 
-            <div class="toolbar">
+                    <div class="toolbar">
 
-                <button class="tool-btn" onclick="format('bold')" title="Bold"><b>B</b></button>
-                <button class="tool-btn" onclick="format('italic')" title="Italic"><i>I</i></button>
-                <button class="tool-btn" onclick="format('underline')" title="Underline"><u>U</u></button>
+                        <button class="tool-btn" onclick="format('bold')" title="Bold"><b>B</b></button>
+                        <button class="tool-btn" onclick="format('italic')" title="Italic"><i>I</i></button>
+                        <button class="tool-btn" onclick="format('underline')" title="Underline"><u>U</u></button>
 
-                <span class="tool-divider"></span>
+                        <span class="tool-divider"></span>
 
-                <button class="tool-btn" onclick="format('formatBlock','h2')" title="Heading">H</button>
-                <button class="tool-btn" onclick="format('insertUnorderedList')" title="Bullet list">☷</button>
-                <button class="tool-btn" onclick="format('insertOrderedList')" title="Numbered list">1.</button>
+                        <button class="tool-btn" onclick="format('formatBlock','h2')" title="Heading">H</button>
+                        <button class="tool-btn" onclick="format('insertUnorderedList')" title="Bullet list">☷</button>
+                        <button class="tool-btn" onclick="format('insertOrderedList')" title="Numbered list">1.</button>
 
-                <span class="tool-divider"></span>
+                        <span class="tool-divider"></span>
 
-                <button class="tool-btn" onclick="format('removeFormat')" title="Clear formatting">Tx</button>
+                        <button class="tool-btn" onclick="format('removeFormat')" title="Clear formatting">Tx</button>
 
-            </div>
+                    </div>
 
-            <div
-                class="editor"
-                id="noteBody"
-                contenteditable="true"
-                spellcheck="true"
-                oninput="scheduleSave()"
-            ></div>
+                    <div
+                        class="editor"
+                        id="noteBody"
+                        contenteditable="true"
+                        spellcheck="true"
+                        oninput="scheduleSave()"
+                    ></div>
 
-            <div class="attachments-section">
+                    <div class="attachments-section">
 
-                <div class="attachment-heading">
-                    <h3>Media & Attachments</h3>
-                    <span id="attachmentCount">0 files</span>
+                        <div class="attachment-heading">
+                            <h3>Media & Attachments</h3>
+                            <span id="attachmentCount">0 files</span>
+                        </div>
+
+                        <div class="attachment-grid" id="attachmentGrid"></div>
+
+                        <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                            <div style="font-size:23px;margin-bottom:8px">＋</div>
+                            <strong>Click to import images or videos</strong>
+                            <p style="margin-top:7px">PNG, JPG, GIF, WEBP, MP4, WEBM and more</p>
+                        </div>
+
+                    </div>
+
                 </div>
-
-                <div class="attachment-grid" id="attachmentGrid"></div>
-
-                <div class="upload-area" onclick="document.getElementById('fileInput').click()">
-                    <div style="font-size:23px;margin-bottom:8px">＋</div>
-                    <strong>Click to import images or videos</strong>
-                    <p style="margin-top:7px">PNG, JPG, GIF, WEBP, MP4, WEBM and more</p>
-                </div>
-
-            </div>
-
-        </div>
-    `;
+            `;
 
                document.getElementById("noteTitle").value = note.title || "";
                document.getElementById("noteBody").innerHTML = note.body || "";
@@ -1133,16 +1141,16 @@
                document.getElementById("currentName").textContent = "No note selected";
 
                document.getElementById("content").innerHTML = `
-        <div class="empty-state">
-            <div class="empty-icon">✎</div>
-            <h2>Your space for ideas.</h2>
-            <p>Create a new note and start organizing your thoughts.</p>
-            <button class="new-note" style="width:auto;padding:13px 22px"
-                onclick="createNote()">
-                ＋ Create New Note
-            </button>
-        </div>
-    `;
+                <div class="empty-state">
+                    <div class="empty-icon">✎</div>
+                    <h2>Your space for ideas.</h2>
+                    <p>Create a new note and start organizing your thoughts.</p>
+                    <button class="new-note" style="width:auto;padding:13px 22px"
+                        onclick="createNote()">
+                        ＋ Create New Note
+                    </button>
+                </div>
+            `;
 
                setStatus("Ready");
           }
@@ -1353,7 +1361,7 @@ Last updated: ${new Date(note.updatedAt).toLocaleString()}
 ${textContent}
 
 Media files are exported separately using their Download buttons.
-    `.trim();
+            `.trim();
 
                const blob = new Blob([content], {
                     type: "text/plain;charset=utf-8"
@@ -1421,11 +1429,11 @@ Media files are exported separately using their Download buttons.
                     console.error(error);
 
                     document.getElementById("content").innerHTML = `
-            <div class="empty-state">
-                <h2>Unable to open RedNote</h2>
-                <p>Please check that your browser supports IndexedDB.</p>
-            </div>
-        `;
+                    <div class="empty-state">
+                        <h2>Unable to open RedNote</h2>
+                        <p>Please check that your browser supports IndexedDB.</p>
+                    </div>
+                `;
                }
           }
 
