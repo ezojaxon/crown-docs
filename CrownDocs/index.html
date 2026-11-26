@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <meta name="theme-color" content="#111827">
+     <title>CrownDocs | Business Workspace</title>
+
+     <style>
+          @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+          :root {
+               --navy: #111827;
+               --navy-light: #1f2937;
+               --navy-hover: #26364f;
+               --blue: #315DA8;
+               --blue-dark: #24477F;
+               --blue-light: #6495ED;
+               --blue-bg: #EDF2FC;
+
+               --bg: #F4F6FA;
+               --white: #FFFFFF;
+               --text: #202B3C;
+               --muted: #8490A8;
+               --border: #E5E9F0;
+
+               --green: #269C69;
+               --red: #DC5555;
+          }
+
+          * {
+               margin: 0;
+               padding: 0;
+               box-sizing: border-box;
+          }
+
+          body {
+               font-family: 'Inter', sans-serif;
+               background: var(--bg);
+               color: var(--text);
+               height: 100vh;
+               overflow: hidden;
+          }
+
+          button,
+          input {
+               font-family: inherit;
+          }
+
+          button {
+               cursor: pointer;
+          }
+
+          .app {
+               display: flex;
+               height: 100vh;
+          }
+
+
+          .sidebar {
+               width: 265px;
+               background: var(--navy);
+               display: flex;
+               flex-direction: column;
+               padding: 25px 18px;
+               flex-shrink: 0;
+               color: white;
+          }
+
+          .logo {
+               font-size: 23px;
+               font-weight: 900;
+               margin: 5px 8px 35px;
+               letter-spacing: -1.3px;
+               color: white;
+          }
+
+          .logo span {
+               color: var(--blue-light);
+          }
+
+          .new-note {
+               width: 100%;
+               background: var(--blue);
+               color: white;
+               border: none;
+               padding: 14px;
+               border-radius: 9px;
+               font-size: 12px;
+               font-weight: 700;
+               transition: .2s;
+          }
+
+          .new-note:hover {
+               background: #416fba;
+               transform: translateY(-1px);
+          }
+
+          .section-label {
+               font-size: 10px;
+               font-weight: 800;
+               color: #8290A6;
+               margin: 30px 8px 13px;
+               letter-spacing: 1.5px;
+          }
+
+          .search {
+               width: 100%;
+               background: var(--navy-light);
+               color: white;
+               border: 1px solid #344158;
+               padding: 12px;
+               border-radius: 8px;
+               outline: none;
+               font-size: 12px;
+               margin-bottom: 15px;
+          }
+
+          .search::placeholder {
+               color: #8290A6;
+          }
+
+          .search:focus {
+               border-color: var(--blue-light);
+          }
+
+          .notes-list {
+               flex: 1;
+               overflow-y: auto;
+          }
+
+          .note-item {
+               padding: 13px;
+               border-radius: 8px;
+               cursor: pointer;
+               margin-bottom: 5px;
+               transition: .2s;
+               border-left: 3px solid transparent;
+          }
+
+          .note-item:hover {
+               background: #202d42;
+          }
+
+          .note-item.active {
+               background: #26364f;
+               border-left-color: var(--blue-light);
+          }
+
+          .note-item h4 {
+               font-size: 12px;
+               margin-bottom: 6px;
+               font-weight: 700;
+               color: white;
+               overflow: hidden;
+               white-space: nowrap;
+               text-overflow: ellipsis;
+          }
+
+          .note-item p {
+               font-size: 10px;
+               color: #9BA9BF;
+               overflow: hidden;
+               white-space: nowrap;
+               text-overflow: ellipsis;
+          }
+
+          .sidebar-footer {
+               border-top: 1px solid #344158;
+               padding-top: 17px;
+               font-size: 10px;
+               color: #8290A6;
+               line-height: 1.8;
+          }
+
+
+          .main {
+               flex: 1;
+               display: flex;
+               flex-direction: column;
+               min-width: 0;
+               height: 100vh;
+          }
+
+          .topbar {
+               height: 72px;
+               background: white;
+               border-bottom: 1px solid var(--border);
+               display: flex;
+               align-items: center;
+               justify-content: space-between;
+               padding: 0 35px;
+               flex-shrink: 0;
+          }
+
+          .topbar-left {
+               font-size: 13px;
+               font-weight: 700;
+          }
+
+          .topbar-left span {
+               color: var(--muted);
+               font-weight: 400;
+          }
+
+          .save-status {
+               color: var(--green);
+               font-size: 11px;
+               font-weight: 600;
+          }
+
+          .workspace {
+               flex: 1;
+               overflow-y: auto;
+               padding: 40px;
+               scroll-behavior: smooth;
+          }
+
+          .editor-container {
+               max-width: 950px;
+               margin: auto;
+          }
+
+          .editor-header {
+               margin-bottom: 25px;
+          }
+
+          .note-title {
+               width: 100%;
+               border: none;
+               outline: none;
+               background: transparent;
+               font-size: 32px;
+               font-weight: 800;
+               color: var(--text);
+               letter-spacing: -1.2px;
+          }
+
+          .note-title::placeholder {
+               color: #BBC3D0;
+          }
+
+          .note-meta {
+               margin-top: 12px;
+               font-size: 11px;
+               color: var(--muted);
+          }
+
+
+          .toolbar {
+               display: flex;
+               flex-wrap: wrap;
+               gap: 8px;
+               padding: 12px;
+               background: white;
+               border: 1px solid var(--border);
+               border-radius: 10px 10px 0 0;
+               position: sticky;
+               top: -40px;
+               z-index: 5;
+          }
+
+          .tool-btn {
+               border: 1px solid var(--border);
+               background: white;
+               padding: 9px 12px;
+               border-radius: 7px;
+               font-size: 11px;
+               font-weight: 600;
+               color: #4D596B;
+               transition: .2s;
+          }
+
+          .tool-btn:hover {
+               background: var(--blue-bg);
+               color: var(--blue);
+               border-color: #C8D8F5;
+          }
+
+          .tool-btn.primary {
+               background: var(--blue);
+               color: white;
+               border-color: var(--blue);
+          }
+
+          .tool-btn.primary:hover {
+               background: var(--blue-dark);
+          }
+
+          .tool-btn.danger {
+               color: var(--red);
+          }
+
+          .tool-btn.danger:hover {
+               background: #FFF0F0;
+               border-color: #F5CCCC;
+          }
+
+          .divider {
+               width: 1px;
+               background: var(--border);
+               margin: 2px 3px;
+          }
+
+
+          .editor {
+               background: white;
+               min-height: 700px;
+               padding: 38px;
+               border: 1px solid var(--border);
+               border-top: none;
+               border-radius: 0 0 10px 10px;
+               outline: none;
+               font-size: 14px;
+               line-height: 1.9;
+               color: #414D60;
+               overflow-wrap: anywhere;
+          }
+
+          .editor:empty:before {
+               content: "Start writing your business documents here...";
+               color: #B7C0CF;
+               pointer-events: none;
+          }
+
+          .editor p {
+               margin-bottom: 15px;
+               min-height: 10px;
+          }
+
+          .editor h1,
+          .editor h2,
+          .editor h3 {
+               color: var(--text);
+               line-height: 1.4;
+               margin: 25px 0 12px;
+          }
+
+          .editor h1 {
+               font-size: 27px;
+          }
+
+          .editor h2 {
+               font-size: 22px;
+          }
+
+          .editor h3 {
+               font-size: 17px;
+          }
+
+          .editor ul,
+          .editor ol {
+               padding-left: 25px;
+               margin-bottom: 15px;
+          }
+
+          .editor img {
+               display: block;
+               max-width: 100%;
+               height: auto;
+               max-height: 700px;
+               object-fit: contain;
+               border-radius: 9px;
+               margin: 18px 0;
+          }
+
+          .editor a {
+               color: var(--blue);
+          }
+
+          .editor blockquote {
+               border-left: 3px solid var(--blue);
+               padding: 10px 18px;
+               background: #F4F7FC;
+               margin: 15px 0;
+          }
+
+          .editor hr {
+               border: none;
+               border-top: 1px solid var(--border);
+               margin: 25px 0;
+          }
+
+
+          .empty-state {
+               text-align: center;
+               margin: 130px auto;
+               max-width: 370px;
+          }
+
+          .empty-icon {
+               font-size: 55px;
+               margin-bottom: 20px;
+          }
+
+          .empty-state h2 {
+               font-size: 22px;
+               margin-bottom: 10px;
+          }
+
+          .empty-state p {
+               color: var(--muted);
+               font-size: 12px;
+               line-height: 1.9;
+               margin-bottom: 22px;
+          }
+
+          .hidden {
+               display: none !important;
+          }
+
+          #imageInput {
+               display: none;
+          }
+
+
+          ::-webkit-scrollbar {
+               width: 6px;
+          }
+
+          ::-webkit-scrollbar-thumb {
+               background: #D8DEE9;
+               border-radius: 20px;
+          }
+
+          ::-webkit-scrollbar-thumb:hover {
+               background: #B8C3D4;
+          }
+
+     
+          @media(max-width: 800px) {
+               .sidebar {
+                    width: 220px;
+               }
+
+               .workspace {
+                    padding: 25px 18px;
+               }
+
+               .topbar {
+                    padding: 0 18px;  
+               }
+
+               .note-title {
+                    font-size: 27px;
+               }
+
+               .editor {
+                    padding: 25px;
+               }
+          }
+
+          @media(max-width: 560px) {
+               .sidebar {
+                    width: 72px;
+                    padding: 20px 8px;
+               }
+
+               .logo {
+                    font-size: 11px;
+                    margin: 5px 0 30px;
+                    text-align: center;
+                    letter-spacing: -.5px;
+               }
+
+               .new-note {
+                    font-size: 0;
+                    padding: 12px 5px;
+               }
+
+               .new-note::after {
+                    content: "+";
+                    font-size: 22px;
+               }
+
+               .section-label {
+                    font-size: 7px;
+                    margin: 25px 0 12px;
+                    text-align: center;
+               }
+
+               .search {
+                    padding: 9px 3px;
+                    font-size: 9px;
+                    text-align: center;
+               }
+
+               .note-item {
+                    padding: 11px 4px;
+                    text-align: center;
+               }
+
+               .note-item h4 {
+                    font-size: 9px;
+               }
+
+               .note-item p {
+                    display: none;
+               }
+
+               .sidebar-footer {
+                    font-size: 7px;
+                    text-align: center;
+               }
+
+               .workspace {
+                    padding: 20px 12px;
+               }
+
+               .topbar {
+                    height: 60px;
+                    padding: 0 12px;
+               }
+
+               .topbar-left {
+                    font-size: 10px;
+               }
+
+               .save-status {
+                    font-size: 9px;
+               }
+
+               .editor {
+                    padding: 18px;
+                    min-height: 500px;
+                    font-size: 13px;
+               }
+
+               .toolbar {
+                    gap: 5px;
+                    padding: 9px;
+                    top: -20px;
+               }
+
+               .tool-btn {
+                    padding: 8px;
+                    font-size: 10px;
+               }
+
+               .note-title {
+                    font-size: 22px;
+               }
+
+               .empty-state {
+                    margin: 90px auto;
+               }
+          }
+     </style>
+</head>
+
+<body>
+
+     <div class="app">
+
+
+          <aside class="sidebar">
+
+               <div class="logo">CROWN<span>DOCS.</span></div>
+
+               <button class="new-note" onclick="createNote()">
+                    + Create New Document
+               </button>
+
+               <div class="section-label">WORKSPACE</div>
+
+               <input type="text" class="search" id="search" placeholder="Search documents..." oninput="renderNotes()">
+
+               <div class="notes-list" id="notesList"></div>
+
+               <div class="sidebar-footer">
+                    CROWNDOCS<br>
+                    Organize. Create. Manage.
+               </div>
+
+          </aside>
+
+          <!-- MAIN -->
+
+          <main class="main">
+
+               <header class="topbar">
+
+                    <div class="topbar-left">
+                         My Workspace <span>/ Documents</span>
+                    </div>
+
+                    <div class="save-status" id="saveStatus">
+                         ✓ All changes saved
+                    </div>
+
+               </header>
+
+               <section class="workspace">
+
+                    <!-- EMPTY STATE -->
+
+                    <div class="empty-state" id="emptyState">
+
+                         <div class="empty-icon">👑</div>
+
+                         <h2>Welcome to CrownDocs</h2>
+
+                         <p>
+                              Your professional business workspace.
+                              Create documents, organize your ideas,
+                              add images and keep everything together.
+                         </p>
+
+                         <button class="tool-btn primary" onclick="createNote()">
+                              Create Your First Document +
+                         </button>
+
+                    </div>
+
+                    <!-- EDITOR -->
+
+                    <div class="editor-container hidden" id="editorContainer">
+
+                         <div class="editor-header">
+
+                              <input class="note-title" id="noteTitle" placeholder="Untitled Document" maxlength="100"
+                                   oninput="saveCurrentNote()">
+
+                              <div class="note-meta" id="noteMeta">
+                                   Created today
+                              </div>
+
+                         </div>
+
+                         <!-- TOOLBAR -->
+
+                         <div class="toolbar">
+
+                              <button class="tool-btn" onclick="format('bold')">
+                                   <b>B</b>
+                              </button>
+
+                              <button class="tool-btn" onclick="format('italic')">
+                                   <i>I</i>
+                              </button>
+
+                              <button class="tool-btn" onclick="format('underline')">
+                                   <u>U</u>
+                              </button>
+
+                              <div class="divider"></div>
+
+                              <button class="tool-btn" onclick="format('formatBlock','h2')">
+                                   Heading
+                              </button>
+
+                              <button class="tool-btn" onclick="format('formatBlock','h3')">
+                                   Subheading
+                              </button>
+
+                              <button class="tool-btn" onclick="format('formatBlock','p')">
+                                   Paragraph
+                              </button>
+
+                              <button class="tool-btn" onclick="format('insertUnorderedList')">
+                                   • List
+                              </button>
+
+                              <button class="tool-btn" onclick="format('insertOrderedList')">
+                                   1. List
+                              </button>
+
+                              <div class="divider"></div>
+
+                              <button class="tool-btn primary" onclick="document.getElementById('imageInput').click()">
+                                   + Add Images
+                              </button>
+
+                              <input type="file" id="imageInput" accept="image/*" multiple onchange="addImages(event)">
+
+                              <button class="tool-btn" onclick="addText()">
+                                   + Add Text
+                              </button>
+
+                              <button class="tool-btn" onclick="format('undo')">
+                                   ↶ Undo
+                              </button>
+
+                              <button class="tool-btn" onclick="format('redo')">
+                                   ↷ Redo
+                              </button>
+
+                              <div class="divider"></div>
+
+                              <button class="tool-btn danger" onclick="deleteNote()">
+                                   Delete Document
+                              </button>
+
+                         </div>
+
+                         <!-- DOCUMENT CONTENT -->
+
+                         <div class="editor" id="editor" contenteditable="true" spellcheck="true"
+                              oninput="saveCurrentNote()"></div>
+
+                    </div>
+
+               </section>
+
+          </main>
+
+     </div>
+
+     <script>
+
+          /* ===================================
+             CROWNDOCS DATABASE
+          =================================== */
+
+          let notes = [];
+          let currentNoteId = null;
+          let db;
+
+          const DB_NAME = "CrownDocsDatabase";
+          const STORE_NAME = "documents";
+
+          function openDatabase() {
+
+               return new Promise((resolve, reject) => {
+
+                    const request = indexedDB.open(DB_NAME, 1);
+
+                    request.onupgradeneeded = function () {
+
+                         const database = request.result;
+
+                         if (!database.objectStoreNames.contains(STORE_NAME)) {
+
+                              database.createObjectStore(STORE_NAME, {
+                                   keyPath: "id"
+                              });
+
+                         }
+
+                    };
+
+                    request.onsuccess = () => {
+                         db = request.result;
+                         resolve(db);
+                    };
+
+                    request.onerror = () => reject(request.error);
+
+               });
+
+          }
+
+          function databaseAction(mode, action) {
+
+               return new Promise((resolve, reject) => {
+
+                    const transaction = db.transaction(STORE_NAME, mode);
+
+                    const store = transaction.objectStore(STORE_NAME);
+
+                    const request = action(store);
+
+                    request.onsuccess = () => resolve(request.result);
+
+                    request.onerror = () => reject(request.error);
+
+               });
+
+          }
+
+          /* ===================================
+             LOAD DOCUMENTS
+          =================================== */
+
+          async function loadNotes() {
+
+               try {
+
+                    await openDatabase();
+
+                    notes = await databaseAction(
+                         "readonly",
+                         store => store.getAll()
+                    );
+
+                    notes.sort((a, b) => b.updatedAt - a.updatedAt);
+
+                    renderNotes();
+
+                    if (notes.length > 0) {
+
+                         openNote(notes[0].id);
+
+                    } else {
+
+                         showEmpty();
+
+                    }
+
+               } catch (error) {
+
+                    console.error(error);
+
+                    alert("CrownDocs could not load your documents.");
+
+               }
+
+          }
+
+          /* ===================================
+             CREATE DOCUMENT
+          =================================== */
+
+          async function createNote() {
+
+               const note = {
+
+                    id: Date.now().toString() + Math.random().toString(36).slice(2),
+
+                    title: "",
+
+                    content: "",
+
+                    createdAt: Date.now(),
+
+                    updatedAt: Date.now()
+
+               };
+
+               try {
+
+                    await databaseAction(
+                         "readwrite",
+                         store => store.add(note)
+                    );
+
+                    notes.unshift(note);
+
+                    renderNotes();
+
+                    openNote(note.id);
+
+                    document.getElementById("noteTitle").focus();
+
+               } catch (error) {
+
+                    alert("Unable to create document.");
+
+               }
+
+          }
+
+          /* ===================================
+             OPEN DOCUMENT
+          =================================== */
+
+          function openNote(id) {
+
+               const note = notes.find(n => n.id === id);
+
+               if (!note) return;
+
+               clearTimeout(saveTimer);
+
+               currentNoteId = id;
+
+               document.getElementById("emptyState").classList.add("hidden");
+
+               document.getElementById("editorContainer").classList.remove("hidden");
+
+               document.getElementById("noteTitle").value = note.title;
+
+               document.getElementById("editor").innerHTML = note.content;
+
+               document.getElementById("noteMeta").textContent =
+                    "Created " + new Date(note.createdAt).toLocaleString();
+
+               document.getElementById("saveStatus").textContent =
+                    "✓ All changes saved";
+
+               renderNotes();
+
+          }
+
+          function showEmpty() {
+
+               currentNoteId = null;
+
+               document.getElementById("emptyState").classList.remove("hidden");
+
+               document.getElementById("editorContainer").classList.add("hidden");
+
+          }
+
+          /* ===================================
+             AUTOMATIC SAVING
+          =================================== */
+
+          let saveTimer;
+
+          function saveCurrentNote() {
+
+               if (!currentNoteId) return;
+
+               document.getElementById("saveStatus").textContent = "Saving...";
+
+               clearTimeout(saveTimer);
+
+               saveTimer = setTimeout(async () => {
+
+                    const note = notes.find(n => n.id === currentNoteId);
+
+                    if (!note) return;
+
+                    note.title = document.getElementById("noteTitle").value.trim();
+
+                    note.content = document.getElementById("editor").innerHTML;
+
+                    note.updatedAt = Date.now();
+
+                    try {
+
+                         await databaseAction(
+                              "readwrite",
+                              store => store.put(note)
+                         );
+
+                         document.getElementById("saveStatus").textContent =
+                              "✓ All changes saved";
+
+                         renderNotes();
+
+                    } catch (error) {
+
+                         document.getElementById("saveStatus").textContent =
+                              "Save failed";
+
+                         console.error(error);
+
+                    }
+
+               }, 500);
+
+          }
+
+          /* ===================================
+             DISPLAY DOCUMENTS
+          =================================== */
+
+          function renderNotes() {
+
+               const list = document.getElementById("notesList");
+
+               const query = document.getElementById("search").value.toLowerCase();
+
+               list.innerHTML = "";
+
+               const filtered = notes.filter(note => {
+
+                    const text = note.content.replace(/<[^>]*>/g, " ");
+
+                    return (
+                         (note.title + " " + text)
+                              .toLowerCase()
+                              .includes(query)
+                    );
+
+               });
+
+               filtered.forEach(note => {
+
+                    const item = document.createElement("div");
+
+                    item.className = "note-item" +
+                         (note.id === currentNoteId ? " active" : "");
+
+                    const heading = document.createElement("h4");
+
+                    heading.textContent = note.title || "Untitled Document";
+
+                    const preview = document.createElement("p");
+
+                    preview.textContent =
+                         note.content.replace(/<[^>]*>/g, " ").trim().slice(0, 45)
+                         || "No content yet";
+
+                    item.append(heading, preview);
+
+                    item.onclick = () => openNote(note.id);
+
+                    list.appendChild(item);
+
+               });
+
+          }
+
+          /* ===================================
+             TEXT FORMATTING
+          =================================== */
+
+          function format(command, value = null) {
+
+               const editor = document.getElementById("editor");
+
+               editor.focus();
+
+               document.execCommand(command, false, value);
+
+               saveCurrentNote();
+
+          }
+
+          /* ===================================
+             ADD TEXT
+          =================================== */
+
+          function addText() {
+
+               const editor = document.getElementById("editor");
+
+               editor.focus();
+
+               const paragraph = document.createElement("p");
+
+               paragraph.innerHTML = "<br>";
+
+               editor.appendChild(paragraph);
+
+               const range = document.createRange();
+
+               range.setStart(paragraph, 0);
+
+               range.collapse(true);
+
+               const selection = window.getSelection();
+
+               selection.removeAllRanges();
+
+               selection.addRange(range);
+
+               saveCurrentNote();
+
+          }
+
+          /* ===================================
+             ADD MULTIPLE IMAGES
+          =================================== */
+
+          async function addImages(event) {
+
+               const files = Array.from(event.target.files);
+
+               const editor = document.getElementById("editor");
+
+               for (const file of files) {
+
+                    if (!file.type.startsWith("image/")) continue;
+
+                    try {
+
+                         const imageURL = await resizeImage(file);
+
+                         const image = document.createElement("img");
+
+                         image.src = imageURL;
+
+                         image.alt = file.name;
+
+                         editor.appendChild(image);
+
+                         // Add an editable text paragraph below each image.
+
+                         const paragraph = document.createElement("p");
+
+                         paragraph.innerHTML = "<br>";
+
+                         editor.appendChild(paragraph);
+
+                    } catch (error) {
+
+                         console.error(error);
+
+                         alert("Could not load " + file.name);
+
+                    }
+
+               }
+
+               saveCurrentNote();
+
+               event.target.value = "";
+
+          }
+
+          /* ===================================
+             OPTIMIZE IMAGE SIZE
+          =================================== */
+
+          function resizeImage(file) {
+
+               return new Promise((resolve, reject) => {
+
+                    const reader = new FileReader();
+
+                    reader.onload = function () {
+
+                         const img = new Image();
+
+                         img.onload = function () {
+
+                              const canvas = document.createElement("canvas");
+
+                              const maxWidth = 1600;
+
+                              const scale = Math.min(1, maxWidth / img.width);
+
+                              canvas.width = img.width * scale;
+
+                              canvas.height = img.height * scale;
+
+                              const ctx = canvas.getContext("2d");
+
+                              ctx.drawImage(
+                                   img,
+                                   0,
+                                   0,
+                                   canvas.width,
+                                   canvas.height
+                              );
+
+                              resolve(
+                                   canvas.toDataURL("image/jpeg", 0.82)
+                              );
+
+                         };
+
+                         img.onerror = reject;
+
+                         img.src = reader.result;
+
+                    };
+
+                    reader.onerror = reject;
+
+                    reader.readAsDataURL(file);
+
+               });
+
+          }
+
+
+          async function deleteNote() {
+
+               if (!currentNoteId) return;
+
+               const confirmed = confirm(
+                    "Are you sure you want to permanently delete this document?"
+               );
+
+               if (!confirmed) return;
+
+               clearTimeout(saveTimer);
+
+               const id = currentNoteId;
+
+               try {
+
+                    await databaseAction(
+                         "readwrite",
+                         store => store.delete(id)
+                    );
+
+                    notes = notes.filter(note => note.id !== id);
+
+                    currentNoteId = null;
+
+                    renderNotes();
+
+                    if (notes.length > 0) {
+
+                         openNote(notes[0].id);
+
+                    } else {
+
+                         showEmpty();
+
+                    }
+
+               } catch (error) {
+
+                    alert("Unable to delete document.");
+
+               }
+
+          }
+
+          /* ===================================
+             INITIALIZE CROWNDOCS
+          =================================== */
+
+          loadNotes();
+
+     </script>
+
+</body>
+
+</html>
