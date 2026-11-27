@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <meta name="theme-color" content="#172554">
+     <title>Assessly | Examination Platform</title>
+
+     <style>
+          :root {
+               --navy: #172554;
+               --blue: #315efb;
+               --blue-dark: #2449d8;
+               --bg: #f4f7fc;
+               --white: #fff;
+               --text: #172033;
+               --muted: #718096;
+               --line: #e5eaf2;
+               --green: #15966b;
+               --red: #d94b5b;
+               --amber: #b7791f;
+               --shadow: 0 10px 30px rgba(25, 42, 80, .07);
+          }
+
+          * {
+               box-sizing: border-box
+          }
+
+          body {
+               margin: 0;
+               background: var(--bg);
+               color: var(--text);
+               font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+          }
+
+          button,
+          input,
+          select,
+          textarea {
+               font: inherit
+          }
+
+          button {
+               cursor: pointer;
+               border: 0
+          }
+
+          .hidden {
+               display: none !important
+          }
+
+          .topbar {
+               height: 70px;
+               background: white;
+               border-bottom: 1px solid var(--line);
+               display: flex;
+               align-items: center;
+               justify-content: space-between;
+               padding: 0 5%;
+               position: sticky;
+               top: 0;
+               z-index: 10;
+          }
+
+          .brand {
+               display: flex;
+               align-items: center;
+               gap: 10px;
+               font-size: 21px;
+               font-weight: 900;
+               letter-spacing: -.7px;
+               color: var(--navy);
+          }
+
+          .brand span {
+               color: var(--blue)
+          }
+
+          .brand-icon {
+               width: 37px;
+               height: 37px;
+               display: grid;
+               place-items: center;
+               background: var(--blue);
+               color: white;
+               border-radius: 11px;
+          }
+
+          .top-actions {
+               display: flex;
+               gap: 9px;
+               align-items: center
+          }
+
+          .container {
+               width: min(1150px, 92%);
+               margin: 30px auto 60px;
+          }
+
+          .hero {
+               background: linear-gradient(120deg, #172554, #2449a8);
+               color: white;
+               border-radius: 20px;
+               padding: 30px;
+               display: flex;
+               align-items: center;
+               justify-content: space-between;
+               gap: 20px;
+               box-shadow: var(--shadow);
+          }
+
+          .hero h1 {
+               margin: 0 0 9px;
+               font-size: clamp(25px, 4vw, 36px);
+               letter-spacing: -1px;
+          }
+
+          .hero p {
+               margin: 0;
+               color: #dce6ff;
+               line-height: 1.6;
+               max-width: 650px;
+          }
+
+          .hero-tag {
+               background: #ffffff20;
+               border: 1px solid #ffffff40;
+               padding: 12px 16px;
+               border-radius: 12px;
+               font-size: 13px;
+               white-space: nowrap;
+          }
+
+          .tabs {
+               display: flex;
+               gap: 8px;
+               margin: 24px 0;
+               flex-wrap: wrap;
+          }
+
+          .tab {
+               padding: 11px 16px;
+               border-radius: 9px;
+               background: #e9eef8;
+               color: #53627a;
+               font-weight: 750;
+          }
+
+          .tab.active {
+               background: var(--navy);
+               color: white;
+          }
+
+          .grid {
+               display: grid;
+               grid-template-columns: repeat(3, 1fr);
+               gap: 15px;
+          }
+
+          .stat,
+          .panel,
+          .exam-card {
+               background: white;
+               border: 1px solid var(--line);
+               border-radius: 15px;
+               box-shadow: var(--shadow);
+          }
+
+          .stat {
+               padding: 20px
+          }
+
+          .stat small {
+               color: var(--muted);
+               font-weight: 650
+          }
+
+          .stat strong {
+               display: block;
+               font-size: 28px;
+               margin-top: 9px;
+               color: var(--navy);
+          }
+
+          .panel {
+               padding: 23px;
+               margin-bottom: 18px;
+          }
+
+          .panel h2,
+          .panel h3 {
+               margin: 0;
+               color: var(--navy)
+          }
+
+          .panel h2 {
+               font-size: 20px
+          }
+
+          .panel-head {
+               display: flex;
+               justify-content: space-between;
+               align-items: center;
+               gap: 12px;
+               margin-bottom: 18px;
+          }
+
+          .muted {
+               color: var(--muted)
+          }
+
+          .btn {
+               padding: 11px 15px;
+               border-radius: 9px;
+               font-weight: 750;
+               transition: .15s;
+          }
+
+          .btn:active {
+               transform: scale(.98)
+          }
+
+          .primary {
+               background: var(--blue);
+               color: white
+          }
+
+          .primary:hover {
+               background: var(--blue-dark)
+          }
+
+          .secondary {
+               background: #edf2ff;
+               color: #2449a8
+          }
+
+          .outline {
+               background: white;
+               border: 1px solid var(--line);
+               color: #34415a
+          }
+
+          .danger {
+               background: #fff0f1;
+               color: var(--red)
+          }
+
+          .success {
+               background: #e8f8f1;
+               color: var(--green)
+          }
+
+          .small {
+               padding: 7px 10px;
+               font-size: 12px
+          }
+
+          .field {
+               display: flex;
+               flex-direction: column;
+               gap: 7px;
+               margin-bottom: 14px;
+          }
+
+          .field label {
+               font-size: 13px;
+               font-weight: 750;
+               color: #40506a;
+          }
+
+          .field input,
+          .field select,
+          .field textarea,
+          .search {
+               width: 100%;
+               padding: 12px 13px;
+               border: 1px solid #dce3ee;
+               border-radius: 9px;
+               background: white;
+               outline: none;
+               color: var(--text);
+          }
+
+          .field input:focus,
+          .field textarea:focus,
+          .field select:focus {
+               border-color: var(--blue);
+               box-shadow: 0 0 0 3px #315efb18;
+          }
+
+          .field textarea {
+               min-height: 100px;
+               resize: vertical
+          }
+
+          .two {
+               display: grid;
+               grid-template-columns: 1fr 1fr;
+               gap: 14px;
+          }
+
+          .three {
+               display: grid;
+               grid-template-columns: repeat(3, 1fr);
+               gap: 14px;
+          }
+
+          .exam-list {
+               display: grid;
+               grid-template-columns: repeat(2, 1fr);
+               gap: 15px;
+          }
+
+          .exam-card {
+               padding: 20px
+          }
+
+          .exam-card h3 {
+               margin: 12px 0 7px;
+               color: var(--navy)
+          }
+
+          .exam-meta {
+               display: flex;
+               gap: 13px;
+               flex-wrap: wrap;
+               color: var(--muted);
+               font-size: 12px;
+               margin: 13px 0;
+          }
+
+          .exam-actions {
+               display: flex;
+               gap: 8px;
+               flex-wrap: wrap
+          }
+
+          .pill {
+               display: inline-block;
+               padding: 5px 9px;
+               border-radius: 30px;
+               background: #edf2ff;
+               color: #3154b5;
+               font-size: 11px;
+               font-weight: 800;
+          }
+
+          .question-box {
+               border: 1px solid var(--line);
+               padding: 17px;
+               border-radius: 12px;
+               margin: 13px 0;
+               background: #fcfdff;
+          }
+
+          .question-box p {
+               margin: 0 0 12px;
+               font-weight: 700
+          }
+
+          .option {
+               display: flex;
+               gap: 9px;
+               align-items: flex-start;
+               padding: 10px;
+               border: 1px solid var(--line);
+               border-radius: 9px;
+               margin: 7px 0;
+               cursor: pointer;
+               background: white;
+          }
+
+          .option input {
+               margin-top: 3px
+          }
+
+          .notice {
+               padding: 13px 14px;
+               background: #fff8e8;
+               color: #8a5b0b;
+               border: 1px solid #f4dfb4;
+               border-radius: 10px;
+               font-size: 13px;
+               line-height: 1.5;
+          }
+
+          .empty {
+               text-align: center;
+               padding: 35px 15px;
+               color: var(--muted);
+          }
+
+          .empty b {
+               display: block;
+               color: var(--navy);
+               margin-bottom: 6px;
+          }
+
+          .table-wrap {
+               overflow-x: auto
+          }
+
+          table {
+               border-collapse: collapse;
+               width: 100%;
+               min-width: 650px;
+          }
+
+          th,
+          td {
+               text-align: left;
+               padding: 13px 12px;
+               border-bottom: 1px solid var(--line);
+               font-size: 13px;
+          }
+
+          th {
+               color: var(--muted);
+               font-size: 11px;
+               text-transform: uppercase;
+               letter-spacing: .5px;
+          }
+
+          td strong {
+               color: var(--navy)
+          }
+
+          .timer {
+               font-variant-numeric: tabular-nums;
+               font-weight: 900;
+               color: var(--red);
+               background: #fff0f1;
+               padding: 10px 14px;
+               border-radius: 9px;
+          }
+
+          .exam-header {
+               display: flex;
+               align-items: center;
+               justify-content: space-between;
+               gap: 12px;
+               margin-bottom: 18px;
+          }
+
+          .progress {
+               height: 7px;
+               background: #e9eef6;
+               border-radius: 20px;
+               overflow: hidden;
+               margin: 15px 0 20px;
+          }
+
+          .progress span {
+               height: 100%;
+               display: block;
+               background: var(--blue);
+               transition: width .2s;
+          }
+
+          .footer {
+               text-align: center;
+               color: #8a96aa;
+               font-size: 12px;
+               padding: 25px;
+          }
+
+          .modal-backdrop {
+               position: fixed;
+               inset: 0;
+               background: #101a32a8;
+               z-index: 30;
+               display: grid;
+               place-items: center;
+               padding: 18px;
+          }
+
+          .modal {
+               width: min(680px, 100%);
+               max-height: 90vh;
+               overflow: auto;
+               background: white;
+               border-radius: 17px;
+               padding: 23px;
+               box-shadow: 0 25px 80px #0003;
+          }
+
+          .modal-head {
+               display: flex;
+               justify-content: space-between;
+               align-items: center;
+               margin-bottom: 18px;
+          }
+
+          .close {
+               background: #edf1f7;
+               border-radius: 8px;
+               padding: 8px 11px;
+          }
+
+          .toast {
+               position: fixed;
+               right: 20px;
+               bottom: 20px;
+               background: var(--navy);
+               color: white;
+               padding: 13px 18px;
+               border-radius: 10px;
+               z-index: 60;
+               max-width: 90vw;
+               box-shadow: var(--shadow);
+          }
+
+          .result-icon {
+               width: 75px;
+               height: 75px;
+               border-radius: 50%;
+               display: grid;
+               place-items: center;
+               margin: 0 auto 15px;
+               background: #e8f8f1;
+               color: var(--green);
+               font-size: 35px;
+          }
+
+          .result-number {
+               font-size: clamp(42px, 8vw, 65px);
+               font-weight: 900;
+               color: var(--navy);
+               letter-spacing: -2px;
+          }
+
+          .result-grid {
+               display: grid;
+               grid-template-columns: repeat(3, 1fr);
+               gap: 12px;
+               margin: 25px 0;
+          }
+
+          .result-grid .stat {
+               text-align: center
+          }
+
+          .answer-text {
+               white-space: pre-wrap;
+               line-height: 1.5;
+          }
+
+          @media(max-width:800px) {
+               .grid {
+                    grid-template-columns: 1fr 1fr
+               }
+
+               .exam-list {
+                    grid-template-columns: 1fr
+               }
+
+               .hero {
+                    align-items: flex-start;
+                    flex-direction: column
+               }
+          }
+
+          @media(max-width:540px) {
+               .topbar {
+                    padding: 0 4%;
+                    height: 64px
+               }
+
+               .brand {
+                    font-size: 18px
+               }
+
+               .container {
+                    margin-top: 20px
+               }
+
+               .hero {
+                    padding: 23px
+               }
+
+               .grid,
+               .two,
+               .three,
+               .result-grid {
+                    grid-template-columns: 1fr
+               }
+
+               .panel {
+                    padding: 17px
+               }
+
+               .panel-head,
+               .exam-header {
+                    align-items: flex-start;
+                    flex-direction: column
+               }
+
+               .tabs {
+                    overflow: auto;
+                    flex-wrap: nowrap
+               }
+
+               .tab {
+                    white-space: nowrap
+               }
+
+               .top-actions .btn {
+                    font-size: 11px;
+                    padding: 9px
+               }
+          }
+     </style>
+</head>
+
+<body>
+
+     <header class="topbar">
+          <div class="brand">
+               <div class="brand-icon">A</div>
+               ASSESS<span>LY.</span>
+          </div>
+
+          <div class="top-actions">
+               <button class="btn outline small" onclick="showHelp()">Help</button>
+               <button class="btn primary small" id="teacherAccessBtn" onclick="teacherLogin()">
+                    Teacher login
+               </button>
+          </div>
+     </header>
+
+     <main class="container">
+
+          <section class="hero">
+               <div>
+                    <h1>Examinations, made simpler.</h1>
+                    <p>Create assessments, organise questions, conduct examinations and review student performance from
+                         one workspace.</p>
+               </div>
+               <div class="hero-tag">● Assessment workspace</div>
+          </section>
+
+          <nav class="tabs hidden" id="teacherTabs">
+               <button class="tab active" data-view="dashboard" onclick="switchView('dashboard')">Dashboard</button>
+               <button class="tab" data-view="exams" onclick="switchView('exams')">Manage exams</button>
+               <button class="tab" data-view="results" onclick="switchView('results')">Results & marking</button>
+               <button class="tab" data-view="student" onclick="switchView('student')">Student portal</button>
+               <button class="tab" onclick="teacherLogout()">Log out</button>
+          </nav>
+
+          <!-- TEACHER DASHBOARD -->
+          <section id="dashboardView" class="hidden">
+
+               <div class="grid" style="margin-bottom:18px">
+                    <div class="stat">
+                         <small>Total examinations</small>
+                         <strong id="statExams">0</strong>
+                    </div>
+                    <div class="stat">
+                         <small>Total questions</small>
+                         <strong id="statQuestions">0</strong>
+                    </div>
+                    <div class="stat">
+                         <small>Student attempts</small>
+                         <strong id="statAttempts">0</strong>
+                    </div>
+               </div>
+
+               <div class="panel">
+                    <div class="panel-head">
+                         <div>
+                              <h2>Welcome to Assessly</h2>
+                              <p class="muted">Your examination management dashboard.</p>
+                         </div>
+                         <button class="btn primary" onclick="openExamEditor()">＋ Create examination</button>
+                    </div>
+
+                    <div class="notice">
+                         Teacher mode is active. Manage your examinations and review student submissions here.
+                    </div>
+               </div>
+
+               <div class="panel">
+                    <div class="panel-head">
+                         <h2>Recent examinations</h2>
+                         <button class="btn secondary small" onclick="switchView('exams')">View all</button>
+                    </div>
+                    <div id="recentExams"></div>
+               </div>
+          </section>
+
+          <!-- EXAM MANAGEMENT -->
+          <section id="examsView" class="hidden">
+               <div class="panel">
+                    <div class="panel-head">
+                         <div>
+                              <h2>Examination library</h2>
+                              <p class="muted">Create, edit and organise assessments.</p>
+                         </div>
+                         <button class="btn primary" onclick="openExamEditor()">＋ New exam</button>
+                    </div>
+                    <input class="search" id="examSearch" placeholder="Search examinations..." oninput="renderExams()">
+               </div>
+               <div class="exam-list" id="examList"></div>
+          </section>
+
+          <!-- RESULTS -->
+          <section id="resultsView" class="hidden">
+               <div class="panel">
+                    <div class="panel-head">
+                         <div>
+                              <h2>Results & marking</h2>
+                              <p class="muted">Review attempts and award theory marks.</p>
+                         </div>
+                         <button class="btn secondary" onclick="exportResults()">↓ Export CSV</button>
+                    </div>
+                    <div id="resultsTable"></div>
+               </div>
+          </section>
+
+          <!-- STUDENT PORTAL -->
+          <section id="studentView">
+
+               <div class="panel" id="studentHome">
+                    <div class="panel-head">
+                         <div>
+                              <h2>Student examination portal</h2>
+                              <p class="muted">Enter your details and select an examination.</p>
+                         </div>
+                         <span class="pill">STUDENT AREA</span>
+                    </div>
+
+                    <div class="two">
+                         <div class="field">
+                              <label>Full name</label>
+                              <input id="studentName" placeholder="Enter your full name">
+                         </div>
+
+                         <div class="field">
+                              <label>Class / group</label>
+                              <input id="studentClass" placeholder="e.g. Primary 6">
+                         </div>
+                    </div>
+
+                    <div id="studentExamList" class="exam-list"></div>
+               </div>
+
+               <div class="panel hidden" id="takingPanel"></div>
+
+               <div class="panel hidden" id="finalResultPanel"></div>
+
+          </section>
+
+     </main>
+
+     <footer class="footer">
+          ASSESSLY · A modern examination and assessment platform
+     </footer>
+
+     <div id="modalRoot" class="hidden"></div>
+     <div id="toast" class="toast hidden"></div>
+
+     <script>
+          /* =========================================
+             ASSESSLY CONFIGURATION
+          ========================================= */
+
+          // Change this PIN before using the prototype.
+          // This is NOT secure server-side authentication.
+          const TEACHER_PIN = "2468";
+
+          const STORE_KEY = "assessly_workspace_v2";
+
+          let db = loadDB();
+          let teacherAuthenticated = false;
+          let activeExamId = null;
+          let activeAttempt = null;
+          let timerHandle = null;
+          let secondsLeft = 0;
+          let toastHandle = null;
+          let editorQuestions = [];
+
+
+          /* =========================================
+             DATABASE
+          ========================================= */
+
+          function loadDB() {
+               try {
+                    const data = JSON.parse(localStorage.getItem(STORE_KEY));
+
+                    if (data && Array.isArray(data.exams) && Array.isArray(data.attempts)) {
+                         return data;
+                    }
+               } catch (error) { }
+
+               return { exams: [], attempts: [] };
+          }
+
+          function saveDB() {
+               localStorage.setItem(STORE_KEY, JSON.stringify(db));
+               renderAll();
+          }
+
+          function uid() {
+               return "id-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+          }
+
+          function esc(value) {
+               return String(value ?? "").replace(/[&<>"']/g, char => ({
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+               }[char]));
+          }
+
+          function toast(message) {
+               const el = document.getElementById("toast");
+               el.textContent = message;
+               el.classList.remove("hidden");
+
+               clearTimeout(toastHandle);
+
+               toastHandle = setTimeout(() => {
+                    el.classList.add("hidden");
+               }, 2800);
+          }
+
+
+          /* =========================================
+             TEACHER ACCESS
+          ========================================= */
+
+          function teacherLogin() {
+               const pin = prompt("Enter the teacher PIN:");
+
+               if (pin === null) return;
+
+               if (pin !== TEACHER_PIN) {
+                    toast("Incorrect teacher PIN.");
+                    return;
+               }
+
+               teacherAuthenticated = true;
+
+               document.getElementById("teacherTabs").classList.remove("hidden");
+               document.getElementById("teacherAccessBtn").textContent = "Teacher area";
+
+               switchView("dashboard");
+               toast("Teacher access granted.");
+          }
+
+          function teacherLogout() {
+               if (activeAttempt) {
+                    toast("Finish the active examination first.");
+                    return;
+               }
+
+               teacherAuthenticated = false;
+
+               document.getElementById("teacherTabs").classList.add("hidden");
+               document.getElementById("teacherAccessBtn").textContent = "Teacher login";
+
+               switchView("student");
+               toast("Teacher logged out.");
+          }
+
+          function requireTeacher() {
+               if (!teacherAuthenticated) {
+                    toast("Teacher login is required.");
+                    return false;
+               }
+
+               return true;
+          }
+
+
+          /* =========================================
+             NAVIGATION
+          ========================================= */
+
+          function switchView(view) {
+
+               if (activeAttempt && view !== "student") {
+                    toast("Finish or submit the active examination first.");
+                    return;
+               }
+
+               if (["dashboard", "exams", "results"].includes(view)) {
+                    if (!requireTeacher()) return;
+               }
+
+               document.querySelectorAll("[data-view]").forEach(button => {
+                    button.classList.toggle("active", button.dataset.view === view);
+               });
+
+               ["dashboard", "exams", "results", "student"].forEach(name => {
+                    document.getElementById(name + "View").classList.toggle("hidden", name !== view);
+               });
+
+               if (view === "dashboard") renderDashboard();
+               if (view === "exams") renderExams();
+               if (view === "results") renderResults();
+               if (view === "student") renderStudentExams();
+
+               window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+
+
+          /* =========================================
+             RENDERING
+          ========================================= */
+
+          function renderAll() {
+               renderDashboard();
+               renderExams();
+               renderResults();
+               renderStudentExams();
+          }
+
+          function renderDashboard() {
+
+               document.getElementById("statExams").textContent = db.exams.length;
+
+               document.getElementById("statQuestions").textContent =
+                    db.exams.reduce((total, exam) => total + exam.questions.length, 0);
+
+               document.getElementById("statAttempts").textContent = db.attempts.length;
+
+               const host = document.getElementById("recentExams");
+               const items = db.exams.slice(-4).reverse();
+
+               host.innerHTML = items.length
+                    ? items.map(exam => `
+      <div class="question-box" style="display:flex;justify-content:space-between;gap:12px;align-items:center">
+        <div>
+          <b>${esc(exam.title)}</b>
+          <div class="muted" style="font-size:12px;margin-top:5px">
+            ${esc(exam.subject)} · ${exam.questions.length} questions · ${exam.duration} minutes
+          </div>
+        </div>
+        <button class="btn secondary small" onclick="switchView('exams')">Open</button>
+      </div>
+    `).join("")
+                    : '<div class="empty"><b>No examinations yet</b>Create your first examination.</div>';
+          }
+
+          function renderExams() {
+
+               if (!teacherAuthenticated) return;
+
+               const search = (document.getElementById("examSearch")?.value || "").toLowerCase();
+
+               const exams = db.exams.filter(exam =>
+                    (exam.title + " " + exam.subject + " " + exam.className).toLowerCase().includes(search)
+               ).slice().reverse();
+
+               document.getElementById("examList").innerHTML = exams.length
+                    ? exams.map(exam => `
+      <article class="exam-card">
+
+        <span class="pill">${esc(exam.className || "All classes")}</span>
+
+        <h3>${esc(exam.title)}</h3>
+
+        <div class="muted">${esc(exam.subject)}</div>
+
+        <div class="exam-meta">
+          <span>◷ ${exam.duration} minutes</span>
+          <span>▤ ${exam.questions.length} questions</span>
+          <span>★ Pass: ${exam.passMark}%</span>
+        </div>
+
+        <div class="exam-actions">
+          <button class="btn secondary small" onclick="openExamEditor('${exam.id}')">Edit</button>
+          <button class="btn outline small" onclick="previewExam('${exam.id}')">Preview</button>
+          <button class="btn danger small" onclick="deleteExam('${exam.id}')">Delete</button>
+        </div>
+
+      </article>
+    `).join("")
+                    : '<div class="panel empty" style="grid-column:1/-1"><b>No examinations found</b>Create an examination or try another search.</div>';
+          }
+
+
+          /* =========================================
+             EXAM CREATION AND EDITING
+          ========================================= */
+
+          function openExamEditor(id) {
+
+               if (!requireTeacher()) return;
+
+               const exam = id ? db.exams.find(item => item.id === id) : null;
+
+               if (id && !exam) {
+                    toast("Examination not found.");
+                    return;
+               }
+
+               activeExamId = id || null;
+
+               editorQuestions = exam
+                    ? JSON.parse(JSON.stringify(exam.questions))
+                    : [];
+
+               const root = document.getElementById("modalRoot");
+
+               root.classList.remove("hidden");
+
+               root.innerHTML = `
+    <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+
+      <div class="modal">
+
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;color:var(--navy)">
+              ${exam ? "Edit examination" : "Create examination"}
+            </h2>
+            <p class="muted">Enter exam information and add questions.</p>
+          </div>
+          <button class="close" onclick="closeModal()">✕</button>
+        </div>
+
+        <form id="examForm" onsubmit="saveExam(event)">
+
+          <div class="two">
+
+            <div class="field">
+              <label>Examination title *</label>
+              <input name="title" required maxlength="90"
+                value="${esc(exam?.title || "")}"
+                placeholder="e.g. First Term Mathematics">
+            </div>
+
+            <div class="field">
+              <label>Subject *</label>
+              <input name="subject" required
+                value="${esc(exam?.subject || "")}"
+                placeholder="e.g. Mathematics">
+            </div>
+
+          </div>
+
+          <div class="three">
+
+            <div class="field">
+              <label>Class</label>
+              <input name="className"
+                value="${esc(exam?.className || "")}"
+                placeholder="e.g. Primary 6">
+            </div>
+
+            <div class="field">
+              <label>Duration (minutes)</label>
+              <input name="duration" type="number" min="1" max="600"
+                required value="${exam?.duration || 30}">
+            </div>
+
+            <div class="field">
+              <label>Pass mark (%)</label>
+              <input name="passMark" type="number" min="0" max="100"
+                value="${exam?.passMark ?? 50}">
+            </div>
+
+          </div>
+
+          <div class="field">
+            <label>Instructions</label>
+            <textarea name="instructions"
+              placeholder="Read each question carefully...">${esc(exam?.instructions || "")}</textarea>
+          </div>
+
+          <div class="panel-head">
+            <h3>Questions <span class="muted" id="qCount"></span></h3>
+
+            <div style="display:flex;gap:7px;flex-wrap:wrap">
+              <button type="button" class="btn secondary small" onclick="addQuestion('objective')">＋ Objective</button>
+              <button type="button" class="btn secondary small" onclick="addQuestion('theory')">＋ Theory</button>
+            </div>
+          </div>
+
+          <div id="questionBuilder"></div>
+
+          <div class="notice" style="margin:15px 0">
+            Objective questions are marked automatically. Theory questions require teacher marking.
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:8px">
+            <button type="button" class="btn outline" onclick="closeModal()">Cancel</button>
+            <button class="btn primary" type="submit">Save examination</button>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  `;
+
+               renderQuestionBuilder();
+          }
+
+          function closeModal() {
+               document.getElementById("modalRoot").classList.add("hidden");
+               document.getElementById("modalRoot").innerHTML = "";
+               activeExamId = null;
+          }
+
+          function addQuestion(type) {
+
+               if (!requireTeacher()) return;
+
+               editorQuestions.push({
+                    id: uid(),
+                    type,
+                    text: "",
+                    marks: 1,
+                    options: ["", "", "", ""],
+                    correct: 0
+               });
+
+               renderQuestionBuilder();
+          }
+
+          function updateQuestion(index, key, value) {
+
+               const question = editorQuestions[index];
+
+               if (!question) return;
+
+               question[key] = key === "marks" ? Number(value) : value;
+          }
+
+          function updateOption(index, optionIndex, value) {
+               editorQuestions[index].options[optionIndex] = value;
+          }
+
+          function removeQuestion(index) {
+
+               if (!requireTeacher()) return;
+
+               editorQuestions.splice(index, 1);
+               renderQuestionBuilder();
+          }
+
+          function renderQuestionBuilder() {
+
+               const host = document.getElementById("questionBuilder");
+               if (!host) return;
+
+               document.getElementById("qCount").textContent =
+                    "(" + editorQuestions.length + ")";
+
+               host.innerHTML = editorQuestions.map((question, index) => `
+
+    <div class="question-box">
+
+      <div class="panel-head">
+        <b>Question ${index + 1} · ${question.type === "objective" ? "Objective" : "Theory"}</b>
+        <button type="button" class="btn danger small" onclick="removeQuestion(${index})">Remove</button>
+      </div>
+
+      <div class="field">
+        <label>Question text *</label>
+        <textarea oninput="updateQuestion(${index},'text',this.value)"
+          placeholder="Type your question...">${esc(question.text)}</textarea>
+      </div>
+
+      <div class="field" style="max-width:180px">
+        <label>Marks *</label>
+        <input type="number" min="1" max="1000"
+          value="${question.marks}"
+          onchange="updateQuestion(${index},'marks',this.value)">
+      </div>
+
+      ${question.type === "objective" ? `
+
+        <div class="field">
+          <label>Options — select the correct answer</label>
+
+          ${question.options.map((option, j) => `
+
+            <div style="display:flex;gap:8px;align-items:center;margin:6px 0">
+
+              <input type="radio"
+                name="correct${index}"
+                ${question.correct === j ? "checked" : ""}
+                onchange="updateQuestion(${index},'correct',${j})">
+
+              <input class="search"
+                style="padding:9px"
+                value="${esc(option)}"
+                placeholder="Option ${String.fromCharCode(65 + j)}"
+                oninput="updateOption(${index},${j},this.value)">
+
+            </div>
+
+          `).join("")}
+
+        </div>
+
+      `: `
+
+        <div class="muted" style="font-size:12px">
+          Students will write their answers. A teacher will mark them later.
+        </div>
+
+      `}
+
+    </div>
+
+  `).join("") ||
+
+                    '<div class="empty">No questions added yet. Use the buttons above to add questions.</div>';
+          }
+
+          function saveExam(event) {
+
+               event.preventDefault();
+
+               if (!requireTeacher()) return;
+
+               const form = new FormData(event.target);
+
+               if (!editorQuestions.length) {
+                    toast("Add at least one question.");
+                    return;
+               }
+
+               for (let i = 0; i < editorQuestions.length; i++) {
+
+                    const q = editorQuestions[i];
+
+                    if (!q.text.trim()) {
+                         toast("Enter the text for question " + (i + 1) + ".");
+                         return;
+                    }
+
+                    if (!Number.isFinite(q.marks) || q.marks < 1) {
+                         toast("Every question needs at least one mark.");
+                         return;
+                    }
+
+                    if (q.type === "objective" &&
+                         (q.options.some(option => !option.trim()) ||
+                              !Number.isInteger(q.correct) ||
+                              q.correct < 0 ||
+                              q.correct > 3)) {
+
+                         toast("Complete all four options and select a correct answer.");
+                         return;
+                    }
+               }
+
+               const duration = Number(form.get("duration"));
+               const passMark = Number(form.get("passMark"));
+
+               if (!Number.isFinite(duration) || duration < 1 || duration > 600) {
+                    toast("Enter a valid examination duration.");
+                    return;
+               }
+
+               if (!Number.isFinite(passMark) || passMark < 0 || passMark > 100) {
+                    toast("Pass mark must be between 0 and 100.");
+                    return;
+               }
+
+               const old = activeExamId
+                    ? db.exams.find(e => e.id === activeExamId)
+                    : null;
+
+               const exam = {
+                    id: activeExamId || uid(),
+                    title: String(form.get("title")).trim(),
+                    subject: String(form.get("subject")).trim(),
+                    className: String(form.get("className")).trim(),
+                    duration,
+                    passMark,
+                    instructions: String(form.get("instructions")).trim(),
+                    questions: editorQuestions,
+                    createdAt: old?.createdAt || new Date().toISOString(),
+                    updatedAt: new Date().toISOString()
+               };
+
+               if (old) {
+                    Object.assign(old, exam);
+               } else {
+                    db.exams.push(exam);
+               }
+
+               closeModal();
+               saveDB();
+               toast("Examination saved successfully.");
+          }
+
+          function deleteExam(id) {
+
+               if (!requireTeacher()) return;
+
+               const exam = db.exams.find(e => e.id === id);
+               if (!exam) return;
+
+               if (!confirm('Delete "' + exam.title + '"? Existing attempts will remain.')) return;
+
+               db.exams = db.exams.filter(e => e.id !== id);
+
+               saveDB();
+               toast("Examination deleted.");
+          }
+
+          function previewExam(id) {
+
+               if (!requireTeacher()) return;
+
+               const exam = db.exams.find(e => e.id === id);
+               if (!exam) return;
+
+               alert(
+                    exam.title + "\n" +
+                    exam.subject + "\n" +
+                    exam.duration + " minutes\n\n" +
+                    exam.questions.map((q, i) =>
+                         (i + 1) + ". [" + q.type + "] " + q.text + " (" + q.marks + " marks)"
+                    ).join("\n\n")
+               );
+          }
+
+
+          /* =========================================
+             STUDENT PORTAL
+          ========================================= */
+
+          function renderStudentExams() {
+
+               const host = document.getElementById("studentExamList");
+               if (!host) return;
+
+               host.innerHTML = db.exams.length
+                    ? db.exams.slice().reverse().map(exam => `
+
+      <article class="exam-card">
+
+        <span class="pill">${esc(exam.className || "All classes")}</span>
+
+        <h3>${esc(exam.title)}</h3>
+
+        <div class="muted">${esc(exam.subject)}</div>
+
+        <div class="exam-meta">
+          <span>◷ ${exam.duration} minutes</span>
+          <span>▤ ${exam.questions.length} questions</span>
+        </div>
+
+        <button class="btn primary" onclick="startExam('${exam.id}')">
+          Start examination →
+        </button>
+
+      </article>
+
+    `).join("")
+                    : '<div class="empty" style="grid-column:1/-1"><b>No examinations available</b>Your teacher has not published any examinations yet.</div>';
+          }
+
+          function startExam(id) {
+
+               if (activeAttempt) {
+                    toast("An examination is already active.");
+                    return;
+               }
+
+               const name = document.getElementById("studentName").value.trim();
+               const className = document.getElementById("studentClass").value.trim();
+
+               if (!name) {
+                    toast("Enter your full name first.");
+                    document.getElementById("studentName").focus();
+                    return;
+               }
+
+               if (!className) {
+                    toast("Enter your class first.");
+                    document.getElementById("studentClass").focus();
+                    return;
+               }
+
+               const exam = db.exams.find(e => e.id === id);
+               if (!exam) return;
+
+               if (exam.className &&
+                    exam.className.toLowerCase() !== className.toLowerCase()) {
+
+                    if (!confirm("This examination is labelled for " + exam.className + ". Continue anyway?")) {
+                         return;
+                    }
+               }
+
+               activeAttempt = {
+                    id: uid(),
+                    examId: id,
+                    student: name,
+                    className,
+                    answers: {},
+                    startedAt: new Date().toISOString()
+               };
+
+               secondsLeft = exam.duration * 60;
+
+               document.getElementById("studentHome").classList.add("hidden");
+               document.getElementById("finalResultPanel").classList.add("hidden");
+
+               const panel = document.getElementById("takingPanel");
+
+               panel.classList.remove("hidden");
+
+               panel.innerHTML = `
+
+    <div class="exam-header">
+
+      <div>
+        <h2 style="margin:0;color:var(--navy)">${esc(exam.title)}</h2>
+        <div class="muted">${esc(exam.subject)} · ${esc(name)}</div>
+      </div>
+
+      <div class="timer" id="timer">--:--</div>
+
+    </div>
+
+    ${exam.instructions ? '<div class="notice">' + esc(exam.instructions) + '</div>' : ""}
+
+    <div class="progress">
+      <span id="examProgress" style="width:0%"></span>
+    </div>
+
+    <div id="examQuestions"></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px">
+      <span class="muted" id="answeredCount">0 answered</span>
+      <button class="btn primary" onclick="submitExam(false)">Submit examination</button>
+    </div>
+
+  `;
+
+               renderTakingQuestions();
+               updateTimer();
+
+               timerHandle = setInterval(() => {
+
+                    secondsLeft--;
+
+                    updateTimer();
+
+                    if (secondsLeft <= 0) {
+                         submitExam(true);
+                    }
+
+               }, 1000);
+
+               window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+
+          function renderTakingQuestions() {
+
+               const exam = db.exams.find(e => e.id === activeAttempt.examId);
+
+               document.getElementById("examQuestions").innerHTML =
+                    exam.questions.map((q, index) => `
+
+      <div class="question-box">
+
+        <p>
+          ${index + 1}. ${esc(q.text)}
+          <span class="pill">${q.marks} marks</span>
+        </p>
+
+        ${q.type === "objective"
+                              ? q.options.map((option, j) => `
+
+            <label class="option">
+
+              <input type="radio"
+                name="answer${index}"
+                ${activeAttempt.answers[q.id] === j ? "checked" : ""}
+                onchange="setAnswer('${q.id}',${j})">
+
+              <span>
+                <b>${String.fromCharCode(65 + j)}.</b>
+                ${esc(option)}
+              </span>
+
+            </label>
+
+          `).join("")
+
+                              : `
+
+            <textarea
+              style="width:100%;min-height:130px;border:1px solid var(--line);border-radius:9px;padding:12px"
+              placeholder="Write your answer here..."
+              oninput="setAnswer('${q.id}',this.value)"
+            >${esc(activeAttempt.answers[q.id] || "")}</textarea>
+
+          `
+                         }
+
+      </div>
+
+    `).join("");
+          }
+
+          function setAnswer(questionId, value) {
+
+               if (!activeAttempt) return;
+
+               activeAttempt.answers[questionId] = value;
+               updateProgress();
+          }
+
+          function updateProgress() {
+
+               const exam = db.exams.find(e => e.id === activeAttempt.examId);
+
+               const count = Object.values(activeAttempt.answers).filter(value =>
+                    String(value).trim() !== ""
+               ).length;
+
+               document.getElementById("answeredCount").textContent =
+                    count + " of " + exam.questions.length + " answered";
+
+               document.getElementById("examProgress").style.width =
+                    (count / exam.questions.length * 100) + "%";
+          }
+
+          function updateTimer() {
+
+               const el = document.getElementById("timer");
+               if (!el) return;
+
+               const minutes = Math.floor(Math.max(0, secondsLeft) / 60);
+               const seconds = Math.max(0, secondsLeft) % 60;
+
+               el.textContent =
+                    String(minutes).padStart(2, "0") + ":" +
+                    String(seconds).padStart(2, "0");
+          }
+
+
+          /* =========================================
+             SUBMIT AND AUTOMATIC MARKING
+          ========================================= */
+
+          function submitExam(auto) {
+
+               if (!activeAttempt) return;
+
+               if (!auto && !confirm("Submit this examination now? You cannot change your answers afterwards.")) {
+                    return;
+               }
+
+               clearInterval(timerHandle);
+
+               const exam = db.exams.find(e => e.id === activeAttempt.examId);
+
+               if (!exam) {
+                    toast("Examination could not be found.");
+                    activeAttempt = null;
+                    return;
+               }
+
+               let objectiveScore = 0;
+               let objectiveMax = 0;
+               let theoryMax = 0;
+
+               const breakdown = [];
+
+               exam.questions.forEach(q => {
+
+                    const answer = activeAttempt.answers[q.id];
+
+                    if (q.type === "objective") {
+
+                         objectiveMax += q.marks;
+
+                         const correct = Number(answer) === Number(q.correct);
+
+                         if (correct) objectiveScore += q.marks;
+
+                         breakdown.push({
+                              questionId: q.id,
+                              type: "objective",
+                              answer,
+                              correct,
+                              awarded: correct ? q.marks : 0,
+                              max: q.marks
+                         });
+
+                    } else {
+
+                         theoryMax += q.marks;
+
+                         breakdown.push({
+                              questionId: q.id,
+                              type: "theory",
+                              answer: answer || "",
+                              correct: null,
+                              awarded: null,
+                              max: q.marks
+                         });
+
+                    }
+
+               });
+
+               const attempt = {
+                    ...activeAttempt,
+                    submittedAt: new Date().toISOString(),
+                    objectiveScore,
+                    objectiveMax,
+                    theoryMax,
+                    theoryAwarded: 0,
+                    breakdown,
+                    autoSubmitted: auto
+               };
+
+               db.attempts.push(attempt);
+
+               activeAttempt = null;
+
+               document.getElementById("takingPanel").classList.add("hidden");
+
+               saveDB();
+
+               showFinalResult(attempt, exam);
+               renderResults();
+          }
+
+
+          /* =========================================
+             FINAL STUDENT RESULTS SCREEN
+          ========================================= */
+
+          function showFinalResult(attempt, exam) {
+
+               const panel = document.getElementById("finalResultPanel");
+
+               const totalMax = exam.questions.reduce((total, q) => total + q.marks, 0);
+
+               const hasTheory = attempt.theoryMax > 0;
+
+               const objectivePercentage = attempt.objectiveMax > 0
+                    ? Math.round(attempt.objectiveScore / attempt.objectiveMax * 100)
+                    : null;
+
+               const objectiveOnly = attempt.theoryMax === 0;
+
+               const passed = objectiveOnly && objectivePercentage >= exam.passMark;
+
+               panel.classList.remove("hidden");
+
+               panel.innerHTML = `
+
+    <div style="text-align:center;padding:20px 5px">
+
+      <div class="result-icon">✓</div>
+
+      <span class="pill">EXAMINATION SUBMITTED</span>
+
+      <h2 style="font-size:29px;margin:15px 0 5px">Your examination result</h2>
+
+      <p class="muted">
+        ${esc(attempt.student)} · ${esc(exam.title)}
+      </p>
+
+      <div class="result-number">
+        ${objectiveOnly
+                         ? attempt.objectiveScore + "/" + totalMax
+                         : attempt.objectiveScore + "/" + attempt.objectiveMax}
+      </div>
+
+      <p class="muted">
+        ${objectiveOnly ? "Total score" : "Objective score"}
+      </p>
+
+      <div class="result-grid">
+
+        <div class="stat">
+          <small>Objective marks</small>
+          <strong>${attempt.objectiveScore}/${attempt.objectiveMax}</strong>
+        </div>
+
+        <div class="stat">
+          <small>Theory marks</small>
+          <strong>${hasTheory ? "Pending" : "N/A"}</strong>
+        </div>
+
+        <div class="stat">
+          <small>Percentage</small>
+          <strong>${objectiveOnly ? objectivePercentage + "%" : "Pending"}</strong>
+        </div>
+
+      </div>
+
+      ${objectiveOnly ? `
+
+        <div style="
+          padding:17px;
+          border-radius:12px;
+          background:${passed ? "#e8f8f1" : "#fff0f1"};
+          color:${passed ? "#15966b" : "#d94b5b"};
+          font-weight:900;
+          font-size:23px;
+        ">
+          ${passed ? "PASS" : "NOT YET PASSED"}
+        </div>
+
+        <p class="muted">
+          Required pass mark: ${exam.passMark}%
+        </p>
+
+      `: `
+
+        <div class="notice">
+          Your objective questions have been marked automatically.
+          Your theory answers are awaiting teacher marking.
+
+          Your final percentage and pass status will be available
+          after your teacher completes the marking.
+        </div>
+
+      `}
+
+      <p class="muted" style="font-size:12px;margin-top:20px">
+        ${attempt.autoSubmitted ? "Your examination was automatically submitted when the timer ended." : "Your examination was submitted successfully."}
+      </p>
+
+      <button class="btn primary" style="margin-top:15px"
+        onclick="backToStudentHome()">
+        Return to student portal
+      </button>
+
+    </div>
+
+  `;
+
+               panel.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+
+          function backToStudentHome() {
+
+               document.getElementById("finalResultPanel").classList.add("hidden");
+               document.getElementById("studentHome").classList.remove("hidden");
+
+               window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+
+
+          /* =========================================
+             TEACHER RESULTS AND THEORY MARKING
+          ========================================= */
+
+          function renderResults() {
+
+               if (!teacherAuthenticated) return;
+
+               const host = document.getElementById("resultsTable");
+
+               if (!db.attempts.length) {
+                    host.innerHTML = '<div class="empty"><b>No student attempts yet</b>Submitted examinations will appear here.</div>';
+                    return;
+               }
+
+               host.innerHTML = `
+
+    <div class="table-wrap">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Examination</th>
+            <th>Submitted</th>
+            <th>Objective</th>
+            <th>Theory</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          ${db.attempts.slice().reverse().map(attempt => {
+
+                    const exam = db.exams.find(e => e.id === attempt.examId);
+
+                    const theoryQuestions = attempt.breakdown.filter(q => q.type === "theory");
+
+                    const theoryDone = theoryQuestions.every(q => q.awarded !== null);
+
+                    const total = attempt.objectiveScore +
+                         (theoryDone ? attempt.theoryAwarded : 0);
+
+                    const max = attempt.objectiveMax + attempt.theoryMax;
+
+                    const finalPercentage = theoryDone && max > 0
+                         ? Math.round(total / max * 100)
+                         : null;
+
+                    const passed = finalPercentage !== null &&
+                         finalPercentage >= (exam?.passMark ?? 50);
+
+                    return `
+
+              <tr>
+
+                <td>
+                  <strong>${esc(attempt.student)}</strong>
+                  <div class="muted">${esc(attempt.className)}</div>
+                </td>
+
+                <td>${esc(exam?.title || "Deleted examination")}</td>
+
+                <td>${new Date(attempt.submittedAt).toLocaleString()}</td>
+
+                <td>${attempt.objectiveScore}/${attempt.objectiveMax}</td>
+
+                <td>${attempt.theoryMax
+                              ? (theoryDone
+                                   ? attempt.theoryAwarded + "/" + attempt.theoryMax
+                                   : "Pending")
+                              : "N/A"}
+                </td>
+
+                <td><strong>${theoryDone ? total + "/" + max : "Pending"}</strong></td>
+
+                <td>
+                  <span class="pill">
+                    ${theoryDone ? (passed ? "PASS" : "NOT PASSED") : "Needs marking"}
+                  </span>
+                </td>
+
+                <td>
+                  <button class="btn secondary small"
+                    onclick="viewAttempt('${attempt.id}')">
+                    Review / mark
+                  </button>
+                </td>
+
+              </tr>
+
+            `;
+
+               }).join("")}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  `;
+          }
+
+          function viewAttempt(id) {
+
+               if (!requireTeacher()) return;
+
+               const attempt = db.attempts.find(a => a.id === id);
+               if (!attempt) return;
+
+               const exam = db.exams.find(e => e.id === attempt.examId);
+
+               const questions = exam?.questions || [];
+
+               const root = document.getElementById("modalRoot");
+
+               root.classList.remove("hidden");
+
+               root.innerHTML = `
+
+    <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+
+      <div class="modal">
+
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;color:var(--navy)">Attempt review</h2>
+            <p class="muted">${esc(attempt.student)} · ${esc(exam?.title || "Exam")}</p>
+          </div>
+          <button class="close" onclick="closeModal()">✕</button>
+        </div>
+
+        <div class="notice">
+          Review each theory response and award marks. Objective questions have already been marked automatically.
+        </div>
+
+        ${attempt.breakdown.map((item, index) => {
+
+                    const question = questions.find(q => q.id === item.questionId);
+
+                    let answer = "No answer provided";
+
+                    if (item.type === "objective" && question) {
+                         answer = Number.isInteger(Number(item.answer))
+                              ? question.options[Number(item.answer)] || "No answer"
+                              : "No answer";
+                    }
+
+                    if (item.type === "theory") {
+                         answer = item.answer || "No answer provided";
+                    }
+
+                    return `
+
+            <div class="question-box">
+
+              <b>${index + 1}. ${esc(question?.text || "Question unavailable")}</b>
+
+              <div class="muted" style="font-size:12px;margin:10px 0">
+                Student answer:
+              </div>
+
+              <div class="answer-text">${esc(answer)}</div>
+
+              ${item.type === "objective"
+                              ? `
+                  <div style="margin-top:12px">
+                    <span class="pill">
+                      ${item.correct ? "Correct" : "Incorrect"} · ${item.awarded}/${item.max} marks
+                    </span>
+                  </div>
+                `
+                              : `
+                  <div class="field" style="max-width:180px;margin-top:15px">
+                    <label>Marks awarded (maximum ${item.max})</label>
+                    <input type="number" min="0" max="${item.max}" step="0.5"
+                      id="mark${index}"
+                      value="${item.awarded ?? ""}"
+                      placeholder="Enter score">
+                  </div>
+                `
+                         }
+
+            </div>
+
+          `;
+
+               }).join("")}
+
+        <div style="display:flex;justify-content:flex-end;gap:8px">
+          <button class="btn outline" onclick="closeModal()">Close</button>
+          <button class="btn primary" onclick="saveMarks('${attempt.id}')">Save marks</button>
+        </div>
+
+      </div>
+
+    </div>
+
+  `;
+          }
+
+          function saveMarks(id) {
+
+               if (!requireTeacher()) return;
+
+               const attempt = db.attempts.find(a => a.id === id);
+               if (!attempt) return;
+
+               let theoryTotal = 0;
+
+               for (let i = 0; i < attempt.breakdown.length; i++) {
+
+                    const item = attempt.breakdown[i];
+
+                    if (item.type === "theory") {
+
+                         const input = document.getElementById("mark" + i);
+
+                         if (!input || input.value === "") {
+                              toast("Enter marks for every theory question.");
+                              return;
+                         }
+
+                         const score = Number(input.value);
+
+                         if (!Number.isFinite(score) || score < 0 || score > item.max) {
+                              toast("Marks must be between 0 and " + item.max + ".");
+                              return;
+                         }
+
+                         item.awarded = score;
+                         theoryTotal += score;
+                    }
+
+               }
+
+               attempt.theoryAwarded = theoryTotal;
+
+               closeModal();
+               saveDB();
+
+               toast("Theory marks saved successfully.");
+          }
+
+
+          /* =========================================
+             EXPORT RESULTS
+          ========================================= */
+
+          function exportResults() {
+
+               if (!requireTeacher()) return;
+
+               if (!db.attempts.length) {
+                    toast("There are no results to export.");
+                    return;
+               }
+
+               const rows = [[
+                    "Student",
+                    "Class",
+                    "Examination",
+                    "Submitted",
+                    "Objective score",
+                    "Theory score",
+                    "Total score",
+                    "Status"
+               ]];
+
+               db.attempts.forEach(attempt => {
+
+                    const exam = db.exams.find(e => e.id === attempt.examId);
+
+                    const theoryDone = attempt.breakdown
+                         .filter(item => item.type === "theory")
+                         .every(item => item.awarded !== null);
+
+                    const total = attempt.objectiveScore +
+                         (theoryDone ? attempt.theoryAwarded : 0);
+
+                    const max = attempt.objectiveMax + attempt.theoryMax;
+
+                    const percentage = theoryDone && max > 0
+                         ? Math.round(total / max * 100)
+                         : null;
+
+                    const passed = percentage !== null &&
+                         percentage >= (exam?.passMark ?? 50);
+
+                    rows.push([
+                         attempt.student,
+                         attempt.className,
+                         exam?.title || "Deleted exam",
+                         attempt.submittedAt,
+                         attempt.objectiveScore + "/" + attempt.objectiveMax,
+                         theoryDone
+                              ? attempt.theoryAwarded + "/" + attempt.theoryMax
+                              : "Pending",
+                         theoryDone ? total + "/" + max : "Pending",
+                         theoryDone ? (passed ? "PASS" : "NOT PASSED") : "Needs marking"
+                    ]);
+
+               });
+
+               const csv = rows.map(row =>
+                    row.map(value => '"' + String(value ?? "").replace(/"/g, '""') + '"').join(",")
+               ).join("\n");
+
+               const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+
+               const url = URL.createObjectURL(blob);
+
+               const link = document.createElement("a");
+               link.href = url;
+               link.download = "assessly-results.csv";
+               link.click();
+
+               URL.revokeObjectURL(url);
+
+               toast("Results exported.");
+          }
+
+
+          /* =========================================
+             HELP
+          ========================================= */
+
+          function showHelp() {
+
+               alert(`ASSESSLY HELP
+
+STUDENTS
+1. Open the Student Portal.
+2. Enter your full name and class.
+3. Select an examination.
+4. Answer the questions.
+5. Submit your examination.
+6. View your results on the final screen.
+
+TEACHERS
+1. Select Teacher login.
+2. Enter the teacher PIN.
+3. Open Manage exams.
+4. Create examinations.
+5. Add objective or theory questions.
+6. Review submissions under Results & marking.
+7. Mark theory questions.
+8. Export results as CSV.
+
+IMPORTANT
+This is a browser-based prototype.
+Data is saved on this device.
+The teacher PIN is not secure server-side authentication.`);
+          }
+
+
+          /* =========================================
+             INITIAL STARTUP
+          ========================================= */
+
+          renderAll();
+
+          // Student portal is the default screen.
+          // Teacher dashboard stays hidden until teacher login.
+
+          document.getElementById("studentView").classList.remove("hidden");
+
+     </script>
+</body>
+
+</html> 
